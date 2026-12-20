@@ -1,6 +1,7 @@
 package net.esentialka;
 
 import net.esentialka.item.ModItems;
+import net.esentialka.item.SphereEffects;
 import net.fabricmc.api.ModInitializer;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -12,6 +13,7 @@ public final class Esentialka implements ModInitializer {
     @Override
     public void onInitialize() {
         ModItems.initialize();
+        SphereEffects.initialize();
         LOGGER.info("Esentialka initialized.");
     }
 }
