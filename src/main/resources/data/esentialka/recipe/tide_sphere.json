@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "esentialka:tide_fragment"
+    },
+    {
+      "item": "esentialka:tide_fragment"
+    },
+    {
+      "item": "esentialka:tide_fragment"
+    },
+    {
+      "item": "esentialka:tide_fragment"
+    }
+  ],
+  "result": {
+    "id": "esentialka:tide_sphere",
+    "count": 1
+  }
+}
