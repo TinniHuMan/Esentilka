@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "esentialka:flame_fragment"
+    },
+    {
+      "item": "esentialka:flame_fragment"
+    },
+    {
+      "item": "esentialka:flame_fragment"
+    },
+    {
+      "item": "esentialka:flame_fragment"
+    }
+  ],
+  "result": {
+    "id": "esentialka:flame_sphere",
+    "count": 1
+  }
+}
