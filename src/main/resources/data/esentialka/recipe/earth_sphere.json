@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "esentialka:earth_fragment"
+    },
+    {
+      "item": "esentialka:earth_fragment"
+    },
+    {
+      "item": "esentialka:earth_fragment"
+    },
+    {
+      "item": "esentialka:earth_fragment"
+    }
+  ],
+  "result": {
+    "id": "esentialka:earth_sphere",
+    "count": 1
+  }
+}
