@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "esentialka",
+  "version": "${version}",
+  "name": "Esentialka",
+  "description": "A vanilla-style accessory, sphere and ability expansion.",
+  "authors": ["TinniHuMan"],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": [
+      "net.esentialka.Esentialka"
+    ]
+  },
+  "depends": {
+    "fabricloader": ">=0.18.1",
+    "minecraft": "~1.21.11",
+    "java": ">=21",
+    "fabric-api": "*"
+  }
+}
