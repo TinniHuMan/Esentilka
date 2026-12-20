@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "esentialka:wind_fragment"
+    },
+    {
+      "item": "esentialka:wind_fragment"
+    },
+    {
+      "item": "esentialka:wind_fragment"
+    },
+    {
+      "item": "esentialka:wind_fragment"
+    }
+  ],
+  "result": {
+    "id": "esentialka:wind_sphere",
+    "count": 1
+  }
+}
