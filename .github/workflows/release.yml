@@ -2,6 +2,10 @@ name: Build and publish Esentialka release
 
 on:
   push:
+    branches:
+      - main
+    paths:
+      - "gradle.properties"
     tags:
       - "v*"
 
@@ -26,13 +30,26 @@ jobs:
         with:
           gradle-version: "9.2.1"
 
+      - name: Read release version
+        id: version
+        shell: bash
+        run: |
+          if [[ "$GITHUB_REF_TYPE" == "tag" ]]; then
+            VERSION="${GITHUB_REF_NAME#v}"
+          else
+            VERSION="$(sed -n 's/^mod_version=//p' gradle.properties | head -n 1)"
+          fi
+          test -n "$VERSION"
+          echo "value=$VERSION" >> "$GITHUB_OUTPUT"
+
       - name: Build mod
-        run: gradle build --no-daemon
+        run: gradle build -Pmod_version="${{ steps.version.outputs.value }}" --no-daemon
 
       - name: Prepare release files
         shell: bash
+        env:
+          VERSION: ${{ steps.version.outputs.value }}
         run: |
-          VERSION="${GITHUB_REF_NAME#v}"
           JAR="$(find build/libs -maxdepth 1 -type f -name 'esentialka-*.jar' ! -name '*-sources.jar' | head -n 1)"
           test -n "$JAR"
           mkdir -p release
@@ -43,6 +60,7 @@ jobs:
       - name: Publish GitHub release
         uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ github.ref_name }}
+          tag_name: v${{ steps.version.outputs.value }}
           generate_release_notes: true
+          overwrite_files: true
           files: release/*
